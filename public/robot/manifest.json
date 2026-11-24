@@ -1,0 +1,629 @@
+{
+  "meshes": [
+    {
+      "id": 0,
+      "vertices": 10620,
+      "faces": 21216,
+      "vertex_offset": 0,
+      "index_offset": 127440
+    },
+    {
+      "id": 1,
+      "vertices": 18055,
+      "faces": 36102,
+      "vertex_offset": 382032,
+      "index_offset": 598692
+    },
+    {
+      "id": 2,
+      "vertices": 1811,
+      "faces": 3632,
+      "vertex_offset": 1031916,
+      "index_offset": 1053648
+    },
+    {
+      "id": 3,
+      "vertices": 1925,
+      "faces": 3842,
+      "vertex_offset": 1097232,
+      "index_offset": 1120332
+    },
+    {
+      "id": 4,
+      "vertices": 2987,
+      "faces": 5924,
+      "vertex_offset": 1166436,
+      "index_offset": 1202280
+    },
+    {
+      "id": 5,
+      "vertices": 8558,
+      "faces": 17096,
+      "vertex_offset": 1273368,
+      "index_offset": 1376064
+    },
+    {
+      "id": 6,
+      "vertices": 714,
+      "faces": 1422,
+      "vertex_offset": 1581216,
+      "index_offset": 1589784
+    },
+    {
+      "id": 7,
+      "vertices": 6543,
+      "faces": 13066,
+      "vertex_offset": 1606848,
+      "index_offset": 1685364
+    },
+    {
+      "id": 8,
+      "vertices": 1807,
+      "faces": 3624,
+      "vertex_offset": 1842156,
+      "index_offset": 1863840
+    },
+    {
+      "id": 9,
+      "vertices": 1930,
+      "faces": 3852,
+      "vertex_offset": 1907328,
+      "index_offset": 1930488
+    },
+    {
+      "id": 10,
+      "vertices": 2987,
+      "faces": 5924,
+      "vertex_offset": 1976712,
+      "index_offset": 2012556
+    },
+    {
+      "id": 11,
+      "vertices": 8532,
+      "faces": 17044,
+      "vertex_offset": 2083644,
+      "index_offset": 2186028
+    },
+    {
+      "id": 12,
+      "vertices": 714,
+      "faces": 1422,
+      "vertex_offset": 2390556,
+      "index_offset": 2399124
+    },
+    {
+      "id": 13,
+      "vertices": 6547,
+      "faces": 13074,
+      "vertex_offset": 2416188,
+      "index_offset": 2494752
+    },
+    {
+      "id": 14,
+      "vertices": 3326,
+      "faces": 6724,
+      "vertex_offset": 2651640,
+      "index_offset": 2691552
+    },
+    {
+      "id": 15,
+      "vertices": 237,
+      "faces": 482,
+      "vertex_offset": 2772240,
+      "index_offset": 2775084
+    },
+    {
+      "id": 16,
+      "vertices": 22296,
+      "faces": 44658,
+      "vertex_offset": 2780868,
+      "index_offset": 3048420
+    },
+    {
+      "id": 17,
+      "vertices": 2462,
+      "faces": 4866,
+      "vertex_offset": 3584316,
+      "index_offset": 3613860
+    },
+    {
+      "id": 18,
+      "vertices": 9327,
+      "faces": 18654,
+      "vertex_offset": 3672252,
+      "index_offset": 3784176
+    },
+    {
+      "id": 19,
+      "vertices": 1504,
+      "faces": 3008,
+      "vertex_offset": 4008024,
+      "index_offset": 4026072
+    },
+    {
+      "id": 20,
+      "vertices": 1770,
+      "faces": 3534,
+      "vertex_offset": 4062168,
+      "index_offset": 4083408
+    },
+    {
+      "id": 21,
+      "vertices": 4004,
+      "faces": 8004,
+      "vertex_offset": 4125816,
+      "index_offset": 4173864
+    },
+    {
+      "id": 22,
+      "vertices": 2493,
+      "faces": 4982,
+      "vertex_offset": 4269912,
+      "index_offset": 4299828
+    },
+    {
+      "id": 23,
+      "vertices": 905,
+      "faces": 1774,
+      "vertex_offset": 4359612,
+      "index_offset": 4370472
+    },
+    {
+      "id": 24,
+      "vertices": 3563,
+      "faces": 7122,
+      "vertex_offset": 4391760,
+      "index_offset": 4434516
+    },
+    {
+      "id": 25,
+      "vertices": 861,
+      "faces": 1718,
+      "vertex_offset": 4519980,
+      "index_offset": 4530312
+    },
+    {
+      "id": 26,
+      "vertices": 3188,
+      "faces": 6372,
+      "vertex_offset": 4550928,
+      "index_offset": 4589184
+    },
+    {
+      "id": 27,
+      "vertices": 22876,
+      "faces": 45748,
+      "vertex_offset": 4665648,
+      "index_offset": 4940160
+    },
+    {
+      "id": 28,
+      "vertices": 1770,
+      "faces": 3534,
+      "vertex_offset": 5489136,
+      "index_offset": 5510376
+    },
+    {
+      "id": 29,
+      "vertices": 4020,
+      "faces": 8036,
+      "vertex_offset": 5552784,
+      "index_offset": 5601024
+    },
+    {
+      "id": 30,
+      "vertices": 2501,
+      "faces": 4998,
+      "vertex_offset": 5697456,
+      "index_offset": 5727468
+    },
+    {
+      "id": 31,
+      "vertices": 889,
+      "faces": 1774,
+      "vertex_offset": 5787444,
+      "index_offset": 5798112
+    },
+    {
+      "id": 32,
+      "vertices": 3562,
+      "faces": 7120,
+      "vertex_offset": 5819400,
+      "index_offset": 5862144
+    },
+    {
+      "id": 33,
+      "vertices": 797,
+      "faces": 1590,
+      "vertex_offset": 5947584,
+      "index_offset": 5957148
+    },
+    {
+      "id": 34,
+      "vertices": 3425,
+      "faces": 6828,
+      "vertex_offset": 5976228,
+      "index_offset": 6017328
+    },
+    {
+      "id": 35,
+      "vertices": 21928,
+      "faces": 43852,
+      "vertex_offset": 6099264,
+      "index_offset": 6362400
+    }
+  ],
+  "geoms": [
+    {
+      "mesh": 0,
+      "rgba": [
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224,
+        1.0
+      ]
+    },
+    {
+      "mesh": 1,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 2,
+      "rgba": [
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224,
+        1.0
+      ]
+    },
+    {
+      "mesh": 3,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 4,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 5,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 6,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 7,
+      "rgba": [
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224,
+        1.0
+      ]
+    },
+    {
+      "mesh": 8,
+      "rgba": [
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224,
+        1.0
+      ]
+    },
+    {
+      "mesh": 9,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 10,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 11,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 12,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 13,
+      "rgba": [
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224,
+        1.0
+      ]
+    },
+    {
+      "mesh": 14,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 15,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 16,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 17,
+      "rgba": [
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224,
+        1.0
+      ]
+    },
+    {
+      "mesh": 18,
+      "rgba": [
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224,
+        1.0
+      ]
+    },
+    {
+      "mesh": 19,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 20,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 21,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 22,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 23,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 24,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 25,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 26,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 27,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 28,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 29,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 30,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 31,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 32,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 33,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 34,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    },
+    {
+      "mesh": 35,
+      "rgba": [
+        0.699999988079071,
+        0.699999988079071,
+        0.699999988079071,
+        1.0
+      ]
+    }
+  ],
+  "motions": [
+    {
+      "id": "choreography",
+      "title": "Bilateral choreography",
+      "setting": "Two 120 mm palm circles with coordinated waist yaw",
+      "result": "Waist-yaw RMS 0.00558\u00b0",
+      "file": "choreography.bin",
+      "frames": 210,
+      "fps": 20,
+      "duration_s": 10.450000000000001,
+      "trial": "choreography_10s_mpc_wbc_v5"
+    },
+    {
+      "id": "walk",
+      "title": "Walking",
+      "setting": "Public-policy reference transferred to the full G1",
+      "result": "10.99 m in 23.98 s \u00b7 11.50 mm position RMS",
+      "file": "walk.bin",
+      "frames": 480,
+      "fps": 20,
+      "duration_s": 23.95,
+      "trial": "walk29_physical_support_24s_v1"
+    },
+    {
+      "id": "turn",
+      "title": "Turning",
+      "setting": "0.40 m/s forward with 0.30 rad/s yaw reference",
+      "result": "14.7 mm position RMS \u00b7 6 s reference",
+      "file": "turn.bin",
+      "frames": 120,
+      "fps": 20,
+      "duration_s": 5.95,
+      "trial": "g1_command_turn_mpc_v1"
+    },
+    {
+      "id": "squat",
+      "title": "Energy-tuned squat",
+      "setting": "100 mm task at selected 0.8\u00d7 timing",
+      "result": "28.53 kJ modeled cost \u00b7 2.03 mm tracking RMS",
+      "file": "squat.bin",
+      "frames": 58,
+      "fps": 20,
+      "duration_s": 2.85,
+      "trial": "squat_execution_outer_v1_candidate2"
+    }
+  ],
+  "provenance": "Native upstream G1 visual meshes; transforms computed from saved reference and torque-execution qpos; horizontal root translation removed for inspection."
+}

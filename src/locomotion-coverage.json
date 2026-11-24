@@ -1,0 +1,147 @@
+{
+  "protocol": "Five fixed 6 s commands; same transfer posture, model, gains, support-gap and gates; no case-specific tuning.",
+  "cases": [
+    {
+      "label": "slow",
+      "command": {
+        "vx": 0.25,
+        "vy": 0.0,
+        "yaw": 0.0
+      },
+      "reference_minimum_self_gap_m": 0.0,
+      "trial": "g1_command_slow_mpc_v1",
+      "status": "PASS",
+      "duration_s": 5.98,
+      "task_rms_mm": 15.71472237205162,
+      "com_rms_mm": 15.877406509303357,
+      "joint_excursion_rad": 0.0,
+      "orientation_rms_deg": 1.1695429937735438,
+      "executed_heading_change_deg": -4.446104279206473,
+      "displacement_xy_m": [
+        1.3770193293648447,
+        -0.11973967013299797
+      ],
+      "peak_effort_pct": 75.33851257756322,
+      "energy_kj": 221.5432997385066,
+      "figure": "figures/continuation/command_slow.png"
+    },
+    {
+      "label": "fast",
+      "command": {
+        "vx": 0.8,
+        "vy": 0.0,
+        "yaw": 0.0
+      },
+      "reference_minimum_self_gap_m": 0.0,
+      "trial": "g1_command_fast_mpc_v1",
+      "status": "FAIL",
+      "duration_s": 4.68,
+      "task_rms_mm": 270.4493238090514,
+      "com_rms_mm": 269.2073035856558,
+      "joint_excursion_rad": 0.14022489476263933,
+      "orientation_rms_deg": 9.161029716395204,
+      "executed_heading_change_deg": -1.7011420851734715,
+      "displacement_xy_m": [
+        3.3922087337570423,
+        0.7910611521677555
+      ],
+      "peak_effort_pct": 100.00215068424876,
+      "energy_kj": 315.12843224551705,
+      "figure": "figures/continuation/command_fast.png"
+    },
+    {
+      "label": "turn",
+      "command": {
+        "vx": 0.4,
+        "vy": 0.0,
+        "yaw": 0.3
+      },
+      "reference_minimum_self_gap_m": 0.0,
+      "trial": "g1_command_turn_mpc_v1",
+      "status": "PASS",
+      "duration_s": 5.98,
+      "task_rms_mm": 14.694069402883965,
+      "com_rms_mm": 15.132598367152918,
+      "joint_excursion_rad": 0.0,
+      "orientation_rms_deg": 1.2820767597911966,
+      "executed_heading_change_deg": 88.59207234447568,
+      "displacement_xy_m": [
+        1.3752102427109423,
+        1.3191565280617894
+      ],
+      "peak_effort_pct": 95.42942464584576,
+      "energy_kj": 241.13422657708756,
+      "figure": "figures/continuation/command_turn.png"
+    },
+    {
+      "label": "lateral",
+      "command": {
+        "vx": 0.0,
+        "vy": 0.2,
+        "yaw": 0.0
+      },
+      "reference_minimum_self_gap_m": 0.0,
+      "trial": "g1_command_lateral_mpc_v1",
+      "status": "PASS",
+      "duration_s": 5.98,
+      "task_rms_mm": 16.037591208111877,
+      "com_rms_mm": 16.12984739351708,
+      "joint_excursion_rad": 0.0,
+      "orientation_rms_deg": 1.1860686386100165,
+      "executed_heading_change_deg": -1.775502725082871,
+      "displacement_xy_m": [
+        0.1391270111370977,
+        0.774611031615736
+      ],
+      "peak_effort_pct": 100.00002607459282,
+      "energy_kj": 207.41710864883947,
+      "figure": "figures/continuation/command_lateral.png"
+    },
+    {
+      "label": "reverse",
+      "command": {
+        "vx": -0.25,
+        "vy": 0.0,
+        "yaw": 0.0
+      },
+      "reference_minimum_self_gap_m": 0.0,
+      "trial": "g1_command_reverse_mpc_v1",
+      "status": "FAIL",
+      "duration_s": 5.98,
+      "task_rms_mm": 41.515684417809815,
+      "com_rms_mm": 42.26040179408446,
+      "joint_excursion_rad": 0.1759456555920978,
+      "orientation_rms_deg": 1.505387217166146,
+      "executed_heading_change_deg": -1.8776753895066711,
+      "displacement_xy_m": [
+        -1.2270842846691743,
+        -0.005741397059860509
+      ],
+      "peak_effort_pct": 97.49649196811009,
+      "energy_kj": 215.29203230877158,
+      "figure": "figures/continuation/command_reverse.png"
+    }
+  ],
+  "repairs": [
+    {
+      "label": "fast",
+      "trial": "g1_command_fast_joint20_v2",
+      "status": "FAIL",
+      "duration_s": 3.786,
+      "task_rms_mm": 178.30039495188035,
+      "com_rms_mm": 165.0063089743155,
+      "joint_excursion_rad": 0.1342580727960011,
+      "peak_effort_pct": 100.00333242070792
+    },
+    {
+      "label": "reverse",
+      "trial": "g1_command_reverse_joint20_v2",
+      "status": "PASS",
+      "duration_s": 5.98,
+      "task_rms_mm": 19.96429547732368,
+      "com_rms_mm": 19.410575348289804,
+      "joint_excursion_rad": 0.0,
+      "peak_effort_pct": 80.4759926781933
+    }
+  ]
+}

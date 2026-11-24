@@ -1,0 +1,49 @@
+import {useEffect,useRef,useState} from 'react';
+import * as THREE from 'three';
+import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
+import {Pause,Play,RotateCcw,Move3D} from 'lucide-react';
+type Motion={id:string,title:string,setting:string,result:string,file:string,frames:number,fps:number,duration_s:number};
+type Manifest={meshes:{id:number,vertices:number,faces:number,vertex_offset:number,index_offset:number}[],geoms:{mesh:number,rgba:number[]}[],motions:Motion[]};
+type Engine={setFrame:(frame:number,mode:string)=>void,reset:()=>void,load:(data:Float32Array,frames:number)=>void};
+
+export default function G1Replay(){
+ const host=useRef<HTMLDivElement>(null),engine=useRef<Engine|null>(null),clock=useRef(0),playingRef=useRef(true),modeRef=useRef('execution'),manifestRef=useRef<Manifest|null>(null);
+ const [manifest,setManifest]=useState<Manifest|null>(null),[motion,setMotion]=useState('choreography'),[playing,setPlaying]=useState(!matchMedia('(prefers-reduced-motion: reduce)').matches),[mode,setMode]=useState('execution'),[time,setTime]=useState(0),[status,setStatus]=useState('Loading native G1 geometry…'),[error,setError]=useState('');
+ playingRef.current=playing;modeRef.current=mode;
+ useEffect(()=>{
+  const container=host.current;if(!container)return;let alive=true,cleanup=()=>{};
+  (async()=>{try{
+   const response=await fetch('robot/manifest.json');if(!response.ok)throw new Error('Robot replay assets could not load.');const meta:Manifest=await response.json();
+   const binary=await fetch('robot/g1-geometry.bin').then(r=>{if(!r.ok)throw new Error('Robot geometry could not load.');return r.arrayBuffer()});if(!alive)return;
+   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0x13151e,0);container.appendChild(renderer.domElement);
+   renderer.domElement.setAttribute('aria-label','Interactive native G1 robot. Drag to rotate the camera; use the timeline to inspect recorded motion.');
+   const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(36,1,.01,50);camera.up.set(0,0,1);camera.position.set(1.5,-2.1,1.2);
+   const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,.72);controls.enableDamping=true;controls.dampingFactor=.08;controls.enableZoom=false;controls.enablePan=false;controls.minPolarAngle=.15;controls.maxPolarAngle=Math.PI*.49;controls.update();
+   scene.add(new THREE.HemisphereLight(0xffffff,0x41485c,2.8));const sun=new THREE.DirectionalLight(0xfffaf0,3.1);sun.position.set(2,-3,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-2;sun.shadow.camera.right=2;sun.shadow.camera.top=2;sun.shadow.camera.bottom=-2;sun.shadow.normalBias=.02;scene.add(sun);const fill=new THREE.DirectionalLight(0xb9c4ff,1.2);fill.position.set(-2,2,2);scene.add(fill);
+   const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({color:0x010207,opacity:.16}));floor.receiveShadow=true;floor.position.z=-.003;scene.add(floor);
+   const grid=new THREE.GridHelper(6,24,0x65708e,0x363b50);grid.rotation.x=Math.PI/2;grid.position.z=-.002;const gm=grid.material as THREE.Material;gm.transparent=true;gm.opacity=.44;scene.add(grid);
+   const geometries=new Map<number,THREE.BufferGeometry>();meta.meshes.forEach(m=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(binary,m.vertex_offset,m.vertices*3),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(binary,m.index_offset,m.faces*3),1));g.computeVertexNormals();geometries.set(m.id,g)});
+   const robots=[0,1].map(channel=>meta.geoms.map(g=>{const color=new THREE.Color(g.rgba[0],g.rgba[1],g.rgba[2]);const material=new THREE.MeshStandardMaterial(channel===0?{color:0x92a5ff,transparent:true,opacity:.24,depthWrite:false,roughness:.6}:{color,roughness:.6,metalness:.15});const mesh=new THREE.Mesh(geometries.get(g.mesh),material);mesh.castShadow=channel===1;mesh.receiveShadow=true;scene.add(mesh);return mesh}));
+   let data:Float32Array|null=null,frames=0,last=performance.now(),raf=0,visible=true,lastUpdate=0;
+   const setFrame=(f:number,currentMode:string)=>{if(!data||!frames)return;const k=Math.min(Math.floor(f),frames-1),next=Math.min(k+1,frames-1),u=f-k;robots.forEach((meshes,channel)=>meshes.forEach((mesh,i)=>{mesh.visible=currentMode==='overlay'||(currentMode==='reference'?channel===0:channel===1);const offset=(k*2*meta.geoms.length+channel*meta.geoms.length+i)*7;const o2=(next*2*meta.geoms.length+channel*meta.geoms.length+i)*7;mesh.position.set(THREE.MathUtils.lerp(data![offset],data![o2],u),THREE.MathUtils.lerp(data![offset+1],data![o2+1],u),THREE.MathUtils.lerp(data![offset+2],data![o2+2],u));mesh.quaternion.set(data![offset+3],data![offset+4],data![offset+5],data![offset+6]);const q=new THREE.Quaternion(data![o2+3],data![o2+4],data![o2+5],data![o2+6]);mesh.quaternion.slerp(q,u);const mat=mesh.material as THREE.MeshStandardMaterial;if(channel===0){mat.opacity=currentMode==='reference'?.95:.24;mat.depthWrite=currentMode==='reference';}}))};
+   const reset=()=>{camera.position.set(1.5,-2.1,1.2);controls.target.set(0,0,.72);controls.update()};
+   engine.current={setFrame,reset,load:(x,n)=>{data=x;frames=n;clock.current=0;setFrame(0,modeRef.current)}};
+   const resize=new ResizeObserver(()=>{const w=container.clientWidth,h=container.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()});resize.observe(container);
+   const observer=new IntersectionObserver(entries=>visible=entries[0].isIntersecting);observer.observe(container);
+   const render=(now:number)=>{const dt=Math.min((now-last)/1000,.05);last=now;if(visible){if(data&&playingRef.current)clock.current=(clock.current+dt)%((frames-1)/20);setFrame(clock.current*20,modeRef.current);controls.update();renderer.render(scene,camera);if(now-lastUpdate>100){setTime(clock.current);lastUpdate=now;}}raf=requestAnimationFrame(render)};raf=requestAnimationFrame(render);
+   cleanup=()=>{cancelAnimationFrame(raf);resize.disconnect();observer.disconnect();controls.dispose();geometries.forEach(g=>g.dispose());robots.flat().forEach(x=>(x.material as THREE.Material).dispose());floor.geometry.dispose();(floor.material as THREE.Material).dispose();grid.geometry.dispose();gm.dispose();renderer.dispose();renderer.domElement.remove();engine.current=null};
+   manifestRef.current=meta;setManifest(meta);setStatus('');
+  }catch(e){if(alive){setError(e instanceof Error?e.message:'3D replay unavailable.');setStatus('')}}})();
+  return()=>{alive=false;cleanup()};
+ },[]);
+ useEffect(()=>{if(!manifest||!engine.current)return;let alive=true;const m=manifest.motions.find(x=>x.id===motion)!;setStatus('Loading recorded motion…');fetch('robot/'+m.file).then(r=>{if(!r.ok)throw new Error('Motion could not load.');return r.arrayBuffer()}).then(b=>{if(alive){engine.current?.load(new Float32Array(b),m.frames);setTime(0);setStatus('')}}).catch(e=>alive&&setError(String(e)));return()=>{alive=false}},[manifest,motion]);
+ const current=manifest?.motions.find(x=>x.id===motion);
+ const changeTime=(value:number)=>{clock.current=value;setTime(value);setPlaying(false);engine.current?.setFrame(value*20,mode)};
+ return <section className="g1-replay" id="interactive-motion" aria-label="Inspect recorded G1 reference and execution">
+ <div className="replay-head"><div><h3>Inspect the recorded robot state</h3><p>Rotate the native G1 model, compare reference and execution, and inspect the state at any recorded time.</p></div><span><Move3D size={16}/>Drag to rotate</span></div>
+ <div className="replay-actions" role="tablist" aria-label="3D robot motion">{(manifest?.motions||[{id:'choreography',title:'Bilateral choreography'},{id:'walk',title:'Walking'},{id:'turn',title:'Turning'},{id:'squat',title:'Energy-tuned squat'}]).map(m=><button role="tab" aria-selected={motion===m.id} key={m.id} onClick={()=>setMotion(m.id)}>{m.title}</button>)}</div>
+ <div className="replay-scene"><div ref={host} className="replay-canvas"/>{status&&<div className="replay-loading" role="status">{status}</div>}{error&&<div className="replay-loading"><p>{error}</p><a href="#video">Watch the recorded project video</a></div>}<div className="replay-label"><b>{mode==='reference'?'Controller reference':mode==='overlay'?'Reference + execution':'Torque-controlled execution'}</b><span>Native G1 · 29 actuators</span></div><button className="reset-camera" onClick={()=>engine.current?.reset()} aria-label="Reset robot camera"><RotateCcw size={15}/>Reset view</button></div>
+ <div className="replay-toolbar"><button className="replay-play" onClick={()=>setPlaying(!playing)} aria-label={playing?'Pause 3D motion':'Play 3D motion'}>{playing?<Pause size={17}/>:<Play size={17}/>}</button><span className="replay-time">{time.toFixed(1)} / {current?.duration_s.toFixed(1)||'—'} s</span><input aria-label="Recorded motion time" type="range" min="0" max={current?.duration_s||1} step="0.05" value={time} onChange={e=>changeTime(Number(e.target.value))}/><select aria-label="Robot display mode" value={mode} onChange={e=>{setMode(e.target.value);engine.current?.setFrame(clock.current*20,e.target.value)}}><option value="execution">Execution</option><option value="reference">Reference</option><option value="overlay">Overlay</option></select></div>
+ <div className="replay-caption"><div><b>{current?.setting}</b><span>{current?.result}</span></div><p>Drag the robot to inspect it from any angle. Scrub the timeline or overlay the reference. Horizontal root translation is removed for viewing; the motion is replayed from the saved execution.</p></div>
+ </section>
+}
