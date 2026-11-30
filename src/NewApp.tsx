@@ -16,6 +16,7 @@ import './experiment-hierarchy.css';
 import './final-reading.css';
 import './story-order.css';
 
+const reportDoi = "https://doi.org/10.5281/zenodo.24669406";
 const links=[['abstract','Abstract'],['highlights','Highlights'],['method','Method'],['setup','Setup'],['experiments','Experiments'],['results','Results'],['video','Video'],['paper','Paper']];
 
 export default function App(){
@@ -28,7 +29,7 @@ export default function App(){
  <h1 className="paper-title"><span className="title-prefix"><b>Dyna</b><strong>Mo</strong>:</span> Contact-Implicit Dynamic Motion Optimization and Energy-Aware Control for Humanoid Choreography</h1>
  <div className="hero-author"><a href="https://styokuok.github.io/main" target="_blank" rel="noreferrer">Zhenghe Guo <ArrowUpRight size={14}/></a><span>Zhejiang University</span><a className="hero-email" href="mailto:zhenghe.guo@outlook.com">zhenghe.guo@outlook.com</a></div>
  <p className="hero-award"><strong>National First Prize</strong><span>(Top 2%) in the Asian and Pacific Mathematical Contest in Modeling 2025</span></p>
- <div className="resource-links"><a className="primary-link" href="docs/dynamo-research-paper.pdf"><FileText size={17}/>Paper<ArrowUpRight size={15}/></a><a href="#video"><Film size={17}/>Project video</a><a href="docs/problem-A.pdf">Problem statement<ArrowUpRight size={15}/></a></div>
+ <div className="resource-links"><a className="primary-link" href="docs/dynamo-research-paper.pdf"><FileText size={17}/>Paper<ArrowUpRight size={15}/></a><a href={reportDoi} target="_blank" rel="noreferrer">Technical Report<ArrowUpRight size={15}/></a><a href="#video"><Film size={17}/>Project video</a><a href="docs/problem-A.pdf">Problem statement<ArrowUpRight size={15}/></a></div>
  <p className="hero-tldr">Given a humanoid motion reference, DynaMo solves for contact forces and joint motion, tracks them with MPC and whole-body torque control, and selects task-preserving timing using the cost of execution.</p>
  <div className="hero-process" aria-label="Project workflow"><span>Task &amp; motion reference</span><b>→</b><span>Optimize motion &amp; contact forces</span><b>→</b><span>Torque execution &amp; measured cost</span></div>
  <a className="explore-cue" href="#abstract">Explore the method and experiments <ArrowDown size={15}/></a></section>
@@ -53,13 +54,36 @@ export default function App(){
 
  <section id="experiments" className="experiment-intro" data-reveal><div className="section-heading"><span className="section-kicker">EXPERIMENTS</span><h2>Experiments</h2><p>The native G1 experiments test torque execution, walking transfer, contact feedback and timing-cost selection. The mathematical modeling experiments then develop the task geometry, gait constraints, balance prediction and actuator energy calculations.</p></div><nav className="experiment-jumps" aria-label="Experiment categories"><a href="#validation-outer">Squat timing & energy <ArrowDown size={14}/></a><a href="#validation-walking">Walking execution <ArrowDown size={14}/></a><a href="#validation-flight">Jump & landing <ArrowDown size={14}/></a><a href="#modeling-studies">Mathematical modeling <ArrowDown size={14}/></a></nav></section>
  <ContinuationEvidence/>
+ <section id="execution-study" className="results-section" data-reveal>
+  <div className="section-heading">
+   <h2>From planned motion to executed cost</h2>
+   <p>On the 29-actuator G1 model, thirteen CPU-planned squat and torso-turn candidates preserve the task path. Within each task, the same electrical score ranks planned and executed motions in the same order, even when the mean squared torque gives a different preference.</p>
+  </div>
+  <div className="evidence-table">
+   <table>
+    <caption>Fixed-duration phase update. Both runs preserve the task path and total time. Cost is scored during motion.</caption>
+    <thead><tr><th scope="col">Task</th><th scope="col">Nominal</th><th scope="col">Selected</th><th scope="col">Change</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">100 mm squat</th><td>31.707 kJ</td><td>31.220 kJ</td><td>−1.54%</td></tr>
+     <tr><th scope="row">45° torso turn</th><td>7.312 kJ</td><td>7.236 kJ</td><td>−1.05%</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <details className="original-results">
+   <summary>Controls and transfer <ChevronDown size={18}/></summary>
+   <p>The update slows the half with greater task error in the preceding rollout and solves a new motion at the same total duration. Offline energy selects the same candidate in both supported tasks. On turning and lateral walking, the proposed changes raise cost and error, so the selector retains the nominal timing.</p>
+   <p>At the fast squat timing, optimizing force targets while holding the kinematics and nominal support mask fixed scores 27.032 kJ against 27.064 kJ for direct tracking. Joint motion and force refinement at the same timing scores 28.507 kJ.</p>
+   <p>A separate 25-rollout warning study uses the first 0.75 s of each walk. On held-out commands, early force mismatch identifies one of two adverse outcomes and gives five false alarms.</p>
+   <a className="text-link" href="docs/dynamo-research-paper.pdf">Read the CPU experiment protocol and full comparisons <ArrowUpRight size={15}/></a>
+  </details>
+ </section>
  <ModelingStudies/>
  <section className="supplementary-section" id="additional-experiments" data-reveal><details><summary><div><span className="section-kicker">ADDITIONAL EXPERIMENTS</span><h3>Supported tasks and initial reference-transfer trials</h3><p>Full recorded controls for reach, torso yaw, squat and choreography, plus the initial locomotion and acrobatic diagnostics.</p></div><ChevronDown size={24}/></summary><AdditionalEvidence/></details></section>
 
- <section id="results" className="results-section" data-reveal><div className="section-heading"><span className="section-kicker">QUANTITATIVE RESULTS</span><h2>Results</h2><p>Select a measured timing candidate. Each point represents its own contact plan and completed torque-controlled execution of the same 100 mm task.</p></div><TimingExplorer/><details className="original-results"><summary>Original modeling-study comparisons <ChevronDown size={18}/></summary><div className="original-result-grid"><div><b>10 m / 5 s</b><span>task-derived gait study</span></div><div><b>3.2 ms</b><span>coordinated-motion MPC mean solve</span></div><div><b>25.0 ± 2.4 Wh</b><span>energy comparison · n = 20</span></div><div><b>28.1%</b><span>reduction against the DDP baseline</span></div></div><p>The original model studies and added native-model experiments use their respective task settings and accounting boundaries. Complete tables and derivations accompany the paper.</p></details></section>
+ <section id="results" className="results-section" data-reveal><div className="section-heading"><span className="section-kicker">QUANTITATIVE RESULTS</span><h2>Results</h2><p>Select a measured timing candidate. Each point represents its own contact plan and completed torque-controlled execution of the same 100 mm task.</p></div><TimingExplorer/></section>
 
  
- <section id="paper" className="paper-section" data-reveal><div><span className="section-kicker">PAPER & PROJECT MATERIALS</span><h2>Paper & Materials</h2><p>Full formulations, proof statements, task settings, original studies and native G1 comparisons in the IEEE-format research-paper edition.</p><div className="paper-meta">Zhenghe Guo<br/>Zhejiang University</div></div><div className="paper-resources"><a href="docs/dynamo-research-paper.pdf"><FileText size={23}/><span><b>Research paper</b><small>Full article, derivations and appendices</small></span><ArrowUpRight size={19}/></a><a href="docs/problem-A.pdf"><FileText size={23}/><span><b>Problem statement</b><small>Original APMCM 2025 task specification</small></span><ArrowUpRight size={19}/></a><a href="https://github.com/StyoKuok/dynamo-papers" target="_blank" rel="noreferrer"><span><b>PDF repository</b><small>Paper and task statement</small></span><ArrowUpRight size={19}/></a></div></section>
+ <section id="paper" className="paper-section" data-reveal><div><span className="section-kicker">PAPER & PROJECT MATERIALS</span><h2>Paper & Materials</h2><p>The research paper develops the task models, control interface, and matched G1 experiments. The technical report gives a focused account of the method and main results.</p><div className="paper-meta">Zhenghe Guo<br/>Zhejiang University</div></div><div className="paper-resources"><a href="docs/dynamo-research-paper.pdf"><FileText size={23}/><span><b>Research Paper</b><small>Full manuscript, derivations and experimental protocol</small></span><ArrowUpRight size={19}/></a><a href={reportDoi} target="_blank" rel="noreferrer"><FileText size={23}/><span><b>Technical Report</b><small>Zenodo · DOI 10.5281/zenodo.24669406</small></span><ArrowUpRight size={19}/></a><a href="docs/problem-A.pdf"><FileText size={23}/><span><b>Problem statement</b><small>Original APMCM 2025 task specification</small></span><ArrowUpRight size={19}/></a><a href="https://github.com/StyoKuok/dynamo-papers" target="_blank" rel="noreferrer"><span><b>PDF repository</b><small>Paper and task statement</small></span><ArrowUpRight size={19}/></a></div></section>
  <footer className="site-footer"><a href="#top" className="footer-brand">Dyna<strong>Mo</strong></a><span>Zhenghe Guo · Zhejiang University</span><a href="mailto:zhenghe.guo@outlook.com">Contact <ArrowUpRight size={14}/></a><a href="#top">Back to top ↑</a></footer>
  </main><button className="ambient-toggle" onClick={()=>setPaused(!paused)} aria-label={paused?'Enable background motion':'Pause background motion'} title={paused?'Enable background motion':'Pause background motion'}>{paused?<Play size={14}/>:<Pause size={14}/>}<span>Background</span></button></>
 }
