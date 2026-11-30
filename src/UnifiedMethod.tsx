@@ -56,7 +56,8 @@ export default function UnifiedMethod(){return <section id="formulation" classNa
  <Eq>{s`I_i=\frac{\tau_i}{K_t},\qquad P_i=\tau_i\omega_i+R_mI_i^2`}</Eq>
  <Eq>{s`E_{\mathrm{elec}}=\int_0^T\sum_i\left[\max(P_i,0)-\eta_r\max(-P_i,0)\right]\,dt`}</Eq>
  <Eq>{s`\theta^*=\arg\min_{\theta\in\Theta_{\mathrm{pass}}}E_{\mathrm{elec}}\bigl(\tau_{\mathrm{exec}}(z^*(\theta)),v_{\mathrm{exec}}(z^*(\theta))\bigr)`}</Eq>
- <p>The outer experiment evaluates timing scales 1.0×, 0.9× and 0.8×. Each candidate receives its own contact solve and torque-controlled execution. Only candidates that complete the preserved task can replace the current choice. The 100 mm squat provides the completed end-to-end test; timing-only and same-force WBC controls identify what produces the cost change. Walking and aerial experiments test separate tracking and contact interfaces of the same implementation.</p>
+ <p>The original outer search tests three total durations for the same 100 mm squat. The extended study also changes how the motion is timed within a fixed duration. The first execution supplies a path-error signal that selects which half to slow down. The new contact-refined candidate must pass the same task checks before it can replace the original. Fixed-motion force allocation and offline cost selection provide matched comparisons.</p>
+ <p>Planning checks use sampled dynamics and contact residuals. Execution acceptance uses the realized task, support and actuator behavior. Accepted motions are then ranked using the same electrical model on their torque and speed histories. <a href="#execution-study">See the fixed-duration and transfer results.</a></p>
  <p className="method-interface"><a href="#execution-evidence">Follow the complete chain into its measured experiments ↓</a></p>
  </article>
  </section>}
